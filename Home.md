@@ -52,7 +52,7 @@ ls *fastq > filenames.txt
 cat filenames.txt
 ```
 
-Here, I linked my raw data files and then tooke the name of each of these files and put it into a .txt file. I used cat to confirm that this function worked.
+Here, I linked my raw data files and then took the name of each of these files and put it into a .txt file. I used cat to confirm that this function worked.
 
 ```
 STAR version=2.7.6a
@@ -90,13 +90,13 @@ nano Star.sh
 
 sbatch Star.sh
 ```
-Above I set up a task array to have STAR (v2.7.6a) determine gene counts and mapping statistics for my data set. For the first part of this script, I set the variable `readfile` to a specific line of `filenames.txt` using the `sed` command. I used the Task Array number to dictate which line the `readfile` was set too. I then used sed again to produce my `outprefix` variable which will be important when setting my output name. I decided to determine how long this analysis took to run by using the `time` function. Next , I set the STAR settings as follows:
+Above I set up a task array to have STAR (v2.7.6a) determine gene counts and mapping statistics for my data set. All SBATCH settings were specified to make sure the script had the right amount of resources and time to complete the tasks. For the first part of this script, I set the variable `readfile` to a specific line of `filenames.txt` using the `sed` command. I used the Task Array number to dictate which line the `readfile` was set to. I then used sed again to produce my `outprefix` variable which will be important when setting my output name. I decided to determine how long this analysis took to run by using the `time` function. Next, I set the STAR settings as follows:
 * `--genomeDir` = the absolute path to my indexed genome
 * `--runThreadN` = Was set to 8 for number of threads needed per sample
 * `--readFilesIn` = this is where I used my readfile variable as specified above, which specifies what data file to use
 * `--outFileNamePrefix` = set to the outprefix variable I specified above
 * `--outSAMtype BAM SortedByCoordinate` = set so the alignment data ouputs in a BAM file and is sorted by coordinate
-* `--quantMode TranscriptomeSAM Genecounts` = TranscriptomeSAM outputs alignments translated into transcript coordinates. Genecounts counts the number of reads per gene while mapping.
+* `--quantMode TranscriptomeSAM Genecounts` = TranscriptomeSAM outputs alignments translated into transcript coordinates. Genecounts count the number of reads per gene while mapping.
    
 
 ```
@@ -160,7 +160,7 @@ nano Salmon.sh
                 -o $quantdir \
                 --threads 4
 ```
-Above is a task array script for using salmon (v1.9.0). I again set up my readfile and quantdir variables the same way as my readfile and outprefix variables from my STAR script, respectively. Also, I decided to use the funtion `time` again so that I can get a better understanding of how many computing resources are needed to run jobs like these. Next, I set the Salmon settings as follows:
+Above is a task array script for using salmon (v1.9.0). All SBATCH settings were specified to make sure the script had the right amount of resources and time to complete the tasks. I again set up my readfile and quantdir variables the same way as my readfile and outprefix variables from my STAR script, respectively. Also, I decided to use the funtion `time` again so that I can get a better understanding of how many computing resources are needed to run jobs like these. Next, I set the Salmon settings as follows:
 * The path to the software and what software setting to use (`quant`)
 * `-i` = the relative path to the indexed genome
 * `-l` = LIBTYPE which was set to unstranded since the data was single-end reads with no strandedness.
